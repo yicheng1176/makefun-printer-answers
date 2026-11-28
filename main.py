@@ -23,6 +23,7 @@ def main():
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(line + "\n")
+        os.chmod(tmp, 0o644)
         os.replace(tmp, out)
     except BaseException:
         try:
